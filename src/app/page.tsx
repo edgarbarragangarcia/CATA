@@ -11,8 +11,8 @@ import { Footer } from '@/components/Footer';
 import heroBgImg from '@/img/hero-bg.jpg';
 import cataCutoutImg from '@/img/cata-cutout.png';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { ResourceDownloads } from '@/components/ResourceDownloads';
 import { Eyebrow, Dot, HeroActions, sectionTitle, leadText, bodyText } from '@/components/ui';
-import { Download, ArrowRight } from 'lucide-react';
 
 const FEELINGS = [
   'No encuentras claridad.',
@@ -114,23 +114,6 @@ const TESTIMONIALS = [
   'Trabajar con Cata cambió la forma en que tomo decisiones. Llegué sin claridad y con muchas dudas, y en cada sesión sentí un acompañamiento genuino, sin juicios, que me ayudó a reconectar conmigo misma. Hoy tengo más criterio, más calma y una vida mucho más alineada con lo que realmente quiero.',
 ];
 
-const RESOURCES = [
-  {
-    title: 'Modelo YOU',
-    desc: 'Describe tu ADN y cómo eres en el entorno personal, y cómo esos rasgos son tus diferenciales en el mundo laboral.',
-    file: '/downloads/Modelo-YOU-by-Cata-Ayala.pdf',
-  },
-  {
-    title: 'Test: ¿Qué tan conectado estás con tu propósito?',
-    desc: 'Un test rápido para entender qué tan alineada está tu vida con lo que realmente quieres.',
-    file: '/downloads/Test-Conexion-con-tu-Proposito.pdf',
-  },
-  {
-    title: 'Checklist: 7 señales de piloto automático',
-    desc: 'Identifica si estás viviendo en automático con este checklist de autodiagnóstico.',
-    file: '/downloads/Checklist-7-Senales-Piloto-Automatico.pdf',
-  },
-];
 
 export default function Home() {
   // Hero Animation Setup
@@ -245,7 +228,7 @@ export default function Home() {
           {/* Cata cutout */}
           <motion.div
             style={heroPhotoStyle}
-            className="absolute bottom-[8%] md:bottom-0 right-0 z-[5] h-[75%] md:h-[85%] lg:h-[90%] aspect-[356/723]"
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[4vw] lg:right-[10vw] z-[5] h-[72%] md:h-[82%] lg:h-[88%] aspect-[789/1355]"
           >
             <Image src={cataCutoutImg} alt="Cata Ayala" fill className="object-contain object-bottom" priority />
           </motion.div>
@@ -533,31 +516,7 @@ export default function Home() {
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal yOffset={40} staggerChildren={0.1} itemClassName="h-full" className="mt-16 md:mt-20 grid md:grid-cols-3 gap-5 md:gap-6">
-            {RESOURCES.map((res, i) => {
-              const icon = ['bg-brand-mint text-brand-navy', 'bg-brand-amber text-brand-navy', 'bg-brand-coral text-white'][i];
-              return (
-                <a
-                  key={res.title}
-                  href={res.file}
-                  download
-                  className="group h-full rounded-3xl p-8 md:p-10 bg-white/[0.05] border border-white/10 hover:bg-white/[0.09] hover:border-white/25 transition-colors duration-500 flex flex-col"
-                >
-                  <div className="flex items-center justify-between mb-10">
-                    <span className={`w-12 h-12 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform ${icon}`}>
-                      <Download className="w-5 h-5" strokeWidth={1.75} />
-                    </span>
-                    <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-white/50">PDF gratuito</span>
-                  </div>
-                  <h3 className="font-display font-medium text-2xl leading-snug text-white">{res.title}</h3>
-                  <p className="mt-4 mb-8 text-[15px] md:text-base text-white/70 leading-relaxed">{res.desc}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-brand-mint">
-                    Descargar <ArrowRight className="w-4 h-4" strokeWidth={2} />
-                  </span>
-                </a>
-              );
-            })}
-          </ScrollReveal>
+          <ResourceDownloads />
         </div>
       </section>
 
